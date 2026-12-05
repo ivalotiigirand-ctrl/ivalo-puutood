@@ -20,9 +20,14 @@ nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}nav a{text-decor
 section{padding:80px 0}section.alt{background:var(--paper)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .two img{border-radius:14px;aspect-ratio:4/5;object-fit:cover;width:100%}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:32px}
-.card{background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;margin-top:32px}
+.card{background:var(--bg);border-radius:14px;overflow:hidden;border:1px solid var(--line);grid-column:span 2}
+.cards .card:nth-child(n+4){grid-column:span 3}
 .card img{aspect-ratio:4/3;object-fit:cover;width:100%}.card div{padding:18px 20px}.card p{font-size:16px;color:var(--muted);margin:0}
+.card.no-img{display:flex;flex-direction:column;border-top:4px solid var(--wood)}
+.card.no-img>div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 22px}
+.card>a{color:inherit;text-decoration:none;display:flex;flex-direction:column;height:100%}
+.card>a:hover h3{color:var(--wood)}
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:32px 0}
 .gallery.cols-2{grid-template-columns:1fr 1fr}
 .gallery figure{margin:0}.gallery img{border-radius:12px;width:100%;aspect-ratio:16/10;object-fit:cover}
@@ -40,5 +45,5 @@ ol.steps li::before{content:counter(s);display:block;font:700 2rem "Helvetica Ne
 footer{background:var(--ink);color:#d9cbb6;padding:32px 0;font:15px "Helvetica Neue",Arial,sans-serif}footer a{color:#f2e3c9}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:900px){nav ul{display:none}.hero .wrap,.two,.feat{grid-template-columns:1fr}.hero{padding:40px 0}.hero .logo{width:220px;order:-1}
-.cards{grid-template-columns:1fr 1fr}ol.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}section{padding:56px 0}}
+.cards{grid-template-columns:1fr 1fr}.cards .card,.cards .card:nth-child(n+4){grid-column:auto}ol.steps{grid-template-columns:1fr}.gallery{grid-template-columns:1fr 1fr}section{padding:56px 0}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}body{font-size:17px}}
